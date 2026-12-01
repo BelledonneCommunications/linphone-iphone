@@ -34,6 +34,7 @@ class SettingsViewModel: ObservableObject {
 	@Published var adaptiveRateControl: Bool = false
 	@Published var enableVideo: Bool = false
 	@Published var autoRecord: Bool = false
+	@Published var showVuMeters: Bool = false
 	
 	// Conversations settings
 	@Published var autoDownload: Bool = false
@@ -86,6 +87,7 @@ class SettingsViewModel: ObservableObject {
 			let adaptiveRateControlTmp = core.adaptiveRateControlEnabled
 			let enableVideoTmp = core.videoEnabled
 			let autoRecordTmp = AppServices.corePreferences.automaticallyStartCallRecording
+			let showVuMetersTmp = AppServices.corePreferences.showMicSpeakerVuMeter
 			
 			let autoDownloadTmp = core.maxSizeForAutoDownloadIncomingFiles == 0
 			let hideNotificationContentTmp = !AppServices.corePreferences.showChatMessageContentInNotification
@@ -127,6 +129,7 @@ class SettingsViewModel: ObservableObject {
 				self.adaptiveRateControl = adaptiveRateControlTmp
 				self.enableVideo = enableVideoTmp
 				self.autoRecord = autoRecordTmp
+				self.showVuMeters = showVuMetersTmp
 				
 				self.autoDownload = autoDownloadTmp
 				self.hideNotificationContent = hideNotificationContentTmp
@@ -432,6 +435,10 @@ class SettingsViewModel: ObservableObject {
 			
 			if AppServices.corePreferences.automaticallyStartCallRecording != self.autoRecord {
 				AppServices.corePreferences.automaticallyStartCallRecording = self.autoRecord
+			}
+			
+			if AppServices.corePreferences.showMicSpeakerVuMeter != self.showVuMeters {
+				AppServices.corePreferences.showMicSpeakerVuMeter = self.showVuMeters
 			}
 			
 			if (core.maxSizeForAutoDownloadIncomingFiles == 0) != self.autoDownload {

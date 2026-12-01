@@ -541,6 +541,7 @@
 "settings_calls_enable_fec_title" = "Activer la FEC vidéo";
 "settings_calls_enable_video_title" = "Autoriser la vidéo";
 "settings_calls_title" = "Appels";
+"settings_calls_show_mic_speaker_vu_meter_title" = "Activer l’indicateur des volumes d’enregistrement et de lecture";
 "settings_calls_vibrate_while_ringing_title" = "Vibration lors de l’appel";
 "settings_contacts_add_carddav_server_title" = "Ajouter un carnet d'adresse CardDAV";
 "settings_contacts_add_ldap_server_title" = "Ajouter un serveur LDAP";

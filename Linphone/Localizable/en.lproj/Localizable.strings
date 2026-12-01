@@ -545,6 +545,7 @@
 "settings_calls_enable_fec_title" = "Enable video FEC";
 "settings_calls_enable_video_title" = "Enable video";
 "settings_calls_title" = "Calls";
+"settings_calls_show_mic_speaker_vu_meter_title" = "Enable record/playback volume vu meters while in call";
 "settings_calls_vibrate_while_ringing_title" = "Vibrate while incoming call is ringing";
 "settings_contacts_add_carddav_server_title" = "Add CardDAV address book";
 "settings_contacts_add_ldap_server_title" = "Add LDAP server";

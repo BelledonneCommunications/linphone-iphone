@@ -178,6 +178,9 @@ struct SettingsFragment: View {
 										Toggle("settings_calls_auto_record_title", isOn: $settingsViewModel.autoRecord)
 											.default_text_style_700(styleSize: 15)
 										
+										Toggle("settings_calls_show_mic_speaker_vu_meter_title", isOn: $settingsViewModel.showVuMeters)
+											.default_text_style_700(styleSize: 15)
+										
 										/*
 										Button {
 										} label: {

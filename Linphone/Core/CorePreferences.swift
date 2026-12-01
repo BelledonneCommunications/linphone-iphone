@@ -382,6 +382,15 @@ class CorePreferences: ObservableObject {
 		}
 	}
 	
+	var showMicSpeakerVuMeter: Bool {
+		get {
+			config.getBool(section: "ui", key: "show_mic_speaker_vu_meter", defaultValue: false)
+		}
+		set {
+			config.setBool(section: "ui", key: "show_mic_speaker_vu_meter", value: newValue)
+		}
+	}
+	
 	var showPastMeetings: Bool {
 		get {
 			config.getBool(section: "ui", key: "show_past_meetings", defaultValue: true)

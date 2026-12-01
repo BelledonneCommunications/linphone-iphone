@@ -71,6 +71,10 @@ class CallViewModel: ObservableObject {
 	
 	@Published var qualityValue: Float = 0.0
 	@Published var qualityIcon = "cell-signal-full"
+	
+	@Published var micVuMeterLevel: Float = 0.0
+	@Published var speakerVuMeterLevel: Float = 0.0
+	private var vuMeterUpdatesRunning: Bool = false
 
 	private var conferenceDelegate: ConferenceDelegate?
 	private var waitingForConferenceDelegate: ConferenceDelegate?
@@ -431,6 +435,8 @@ class CallViewModel: ObservableObject {
 					self.isRecording = isRecordingTmp
 					self.isPaused = isPausedTmp
 					self.timeElapsed = timeElapsedTmp
+					self.micVuMeterLevel = 0
+					self.speakerVuMeterLevel = 0
 					
 					self.isRemoteDeviceTrusted = isRemoteDeviceTrustedTmp
 					self.activeSpeakerParticipant = nil
@@ -502,6 +508,7 @@ class CallViewModel: ObservableObject {
 			})
 				self.currentCall!.addDelegate(delegate: self.callDelegate!)
 				self.updateCallQualityIcon()
+				self.startVuMeterUpdates()
 			}
 		}
 	}
@@ -1419,6 +1426,54 @@ class CallViewModel: ObservableObject {
 					
 					if core.callsNb > 0 {
 						self.updateCallQualityIcon()
+					}
+				}
+			}
+		}
+	}
+	
+	private static let vuMeterMin: Float = -20
+	private static let vuMeterMax: Float = 0
+	
+	func computeVuMeterValue(volume: Float) -> Float {
+		if volume < CallViewModel.vuMeterMin { return 0 }
+		if volume > CallViewModel.vuMeterMax { return 1 }
+		return (volume - CallViewModel.vuMeterMin) / (CallViewModel.vuMeterMax - CallViewModel.vuMeterMin)
+	}
+	
+	func startVuMeterUpdates() {
+		guard !vuMeterUpdatesRunning else { return }
+		vuMeterUpdatesRunning = true
+		updateVuMeters()
+	}
+	
+	private func updateVuMeters() {
+		guard vuMeterUpdatesRunning else { return }
+		
+		DispatchQueue.main.asyncAfter(deadline: .now() + 0.1) {
+			self.coreContext.doOnCoreQueue { core in
+				if self.currentCall != nil && core.callsNb > 0 {
+					if AppServices.corePreferences.showMicSpeakerVuMeter {
+						let recordVolume = self.currentCall!.recordVolume
+						let playVolume = self.currentCall!.playVolume
+						
+						DispatchQueue.main.async {
+							self.micVuMeterLevel = self.computeVuMeterValue(volume: recordVolume)
+							self.speakerVuMeterLevel = self.computeVuMeterValue(volume: playVolume)
+						}
+					} else {
+						DispatchQueue.main.async {
+							self.micVuMeterLevel = 0
+							self.speakerVuMeterLevel = 0
+						}
+					}
+					
+					self.updateVuMeters()
+				} else {
+					self.vuMeterUpdatesRunning = false
+					DispatchQueue.main.async {
+						self.micVuMeterLevel = 0
+						self.speakerVuMeterLevel = 0
 					}
 				}
 			}
