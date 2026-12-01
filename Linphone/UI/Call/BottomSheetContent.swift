@@ -132,7 +132,11 @@ struct BottomSheetContent: View {
                     Button {
                         callViewModel.toggleMuteMicrophone()
                     } label: {
-                        HStack {
+                        ZStack {
+                            if AppServices.corePreferences.showMicSpeakerVuMeter {
+                                VuMeterView(percentage: CGFloat(callViewModel.micVuMeterLevel))
+                                    .frame(width: buttonSize, height: buttonSize)
+                            }
                             Image(callViewModel.micMutted ? "microphone-slash" : "microphone")
                                 .renderingMode(.template)
                                 .resizable()
@@ -162,7 +166,11 @@ struct BottomSheetContent: View {
                             }
                             
                         } label: {
-                            HStack {
+                            ZStack {
+                                if AppServices.corePreferences.showMicSpeakerVuMeter {
+                                    VuMeterView(percentage: CGFloat(callViewModel.speakerVuMeterLevel))
+                                        .frame(width: buttonSize, height: buttonSize)
+                                }
                                 Image(imageAudioRoute)
                                     .renderingMode(.template)
                                     .resizable()
@@ -1118,5 +1126,24 @@ struct PressedButtonStyle: ButtonStyle {
 		.frame(width: buttonSize, height: buttonSize)
 		.background(configuration.isPressed ? .white : .clear)
 		.cornerRadius(40)
+	}
+}
+
+struct VuMeterView: View {
+	var percentage: CGFloat
+	
+	var body: some View {
+		GeometryReader { geo in
+			let size = min(geo.size.width, geo.size.height)
+			let clampedPercentage = max(0, min(1, percentage))
+			Circle()
+				.fill(Color.white.opacity(0.24))
+				.frame(width: size, height: size)
+				.mask(
+					Rectangle()
+						.frame(width: size, height: size * clampedPercentage)
+						.frame(width: size, height: size, alignment: .bottom)
+				)
+		}
 	}
 }
