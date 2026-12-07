@@ -499,3 +499,6 @@
 "settings_contacts_carddav_use_as_default_title" = "Сохраняйте вновь созданные контакты здесь";
 "SRTP" = "Безопасный протокол транспорта в реальном времени (SRTP)";
 "welcome_carousel_skip" = "Пропустить";
+"history_list_filter_all" = "Все звонки";
+"history_list_filter_missed" = "Пропущенные";
+"settings_calls_show_mic_speaker_vu_meter_title" = "Включить индикаторы громкости записи/воспроизведения во время звонка";

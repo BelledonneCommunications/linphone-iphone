@@ -637,3 +637,4 @@
 "website_open_source_licences_usage_url" = "https://wiki.linphone.org/xwiki/wiki/public/view/Linphone/Third%20party%20components%20/";
 "website_privacy_policy_url" = "https://linphone.org/en/privacy-policy";
 "website_terms_and_conditions_url" = "https://www.linphone.org/en/terms-of-use";
+"settings_calls_show_mic_speaker_vu_meter_title" = "Mostra gli indicatori di livello audio durante la chiamata";

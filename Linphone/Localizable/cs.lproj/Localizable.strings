@@ -639,3 +639,7 @@
 "assistant_forgotten_password_subtitle" = "Zvolte způsob obnovy svého účtu.";
 "history_list_filter_all" = "Všechny hovory";
 "history_list_filter_missed" = "Zmeškané";
+"contact_needs_name_toast" = "Kontakt musí mít jméno";
+"contact_invalid_sip_address_toast" = "SIP adresa je neplatná";
+"history_list_empty_missed_history" = "Zatím žádný zmeškaný hovor…";
+"settings_calls_show_mic_speaker_vu_meter_title" = "Povolit měřiče hlasitosti nahrávání/přehrávání během hovoru";

@@ -629,3 +629,4 @@
 "early_push_unknown_caller" = "ບໍ່ຮູ້ຈັກ";
 "early_push_missed_call_body" = "ເຈົ້າໄດ້ຮັບສາຍຂະນະທີ່ອຸປະກອນຖືກລັອກຢູ່.";
 "dialog_remove" = "ເອົາອອກ";
+"settings_calls_show_mic_speaker_vu_meter_title" = "ສະແດງລະດັບສຽງ (VU meters) ຂະນະໂທ";

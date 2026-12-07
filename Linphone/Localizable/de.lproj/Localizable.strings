@@ -634,3 +634,4 @@
 "history_list_filter_all" = "Alle Anrufe";
 "history_list_filter_missed" = "Verpasst";
 "history_list_empty_missed_history" = "Im Moment gibt es keine verpassten Anrufe…";
+"settings_calls_show_mic_speaker_vu_meter_title" = "Anzeige der Lautstärke während des Gesprächs aktivieren";

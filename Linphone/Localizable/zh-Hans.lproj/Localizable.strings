@@ -469,3 +469,4 @@
 "settings_contacts_carddav_use_as_default_title" = "在此处存储新创建的联系人";
 "SRTP" = "SRTP";
 "welcome_carousel_skip" = "跳过";
+"settings_calls_show_mic_speaker_vu_meter_title" = "在通话中启用录音/播放音量VU表";
