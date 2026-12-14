@@ -11,6 +11,11 @@ Group changes to describe their impact on the project, as follows:
 	Security to invite users to upgrade in case of vulnerabilities.
 	
 	
+## [Unreleased]
+
+### Fixed
+- Automatic call recording now starts when audio first connects in an eligible one-to-one call, if enabled. Resuming the call or stopping the recording manually does not start it again.
+
 ## [6.2.3] - 2026-09-08
 
 ### Changed
